@@ -1,0 +1,130 @@
+{
+  "name": "querykitty",
+  "displayName": "QueryKitty",
+  "description": "A free, cloud-based VS Code extension for RAG document Q&A.",
+  "version": "0.0.1",
+  "publisher": "niharika-bandekar",
+  "engines": {
+    "vscode": "^1.106.1"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "querykitty.showChat",
+        "title": "Show QueryKitty Chat",
+        "icon": "$(comment-discussion)"
+      }
+    ],
+    "configuration": {
+      "title": "QueryKitty",
+      "properties": {
+        "querykitty.supabaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Supabase Project URL"
+        },
+        "querykitty.supabaseKey": {
+          "type": "string",
+          "default": "",
+          "description": "Supabase anon API Key"
+        },
+        "querykitty.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Gemini API Key "
+        },
+        "querykitty.groqApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Groq API Key "
+        },
+        "querykitty.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API Key "
+        },
+        "querykitty.nomicApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Nomic API Key "
+        },
+        "querykitty.selectedLlmProvider": {
+          "type": "string",
+          "enum": [
+            "gemini",
+            "groq",
+            "openai"
+          ],
+          "default": "gemini",
+          "description": "Selected LLM Provider"
+        },
+        "querykitty.selectedLlmModel": {
+          "type": "string",
+          "enum": [
+            "gemini-2.5-flash",
+            "gpt-4o",
+            "llama-3.1-8b-instant"
+          ],
+          "default": "gemini-2.5-flash",
+          "description": "Selected LLM Model"
+        },
+        "querykitty.selectedEmbeddingProvider": {
+          "type": "string",
+          "enum": [
+            "gemini",
+            "nomic",
+            "openai"
+          ],
+          "default": "gemini",
+          "description": "Selected Embedding Provider"
+        },
+        "querykitty.selectedEmbeddingModel": {
+          "type": "string",
+          "enum": [
+            "gemini-embedding-001",
+            "nomic-embed-text-v1",
+            "text-embedding-3-small"
+          ],
+          "default": "gemini-embedding-001",
+          "description": "Selected Embedding Model"
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "querykitty.showChat",
+          "when": "true"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "node ./test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.106.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.86.0",
+    "axios": "^1.13.2",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "form-data": "^4.0.5",
+    "mammoth": "^1.11.0",
+    "multer": "^2.0.2",
+    "pdf-parse": "1.1.1"
+  }
+}
