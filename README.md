@@ -159,6 +159,6 @@ Open VS Code and launch **QueryKitty Chat** from the Command Palette.
 
 ---
 
-## 📜 License
+##  License
 
 This project is licensed under the MIT License.
