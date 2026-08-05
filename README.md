@@ -1,4 +1,4 @@
-# 🐱 QueryKitty – RAG VS Code Extension
+#  QueryKitty – RAG VS Code Extension
 
 > A VS Code extension that transforms documents into an AI-powered knowledge base using Retrieval-Augmented Generation (RAG). Upload PDFs, DOCX, or TXT files and ask questions directly inside VS Code with answers grounded in your documents.
 
